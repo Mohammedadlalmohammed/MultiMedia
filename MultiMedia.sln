@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35027.167
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiMedia", "MultiMedia\MultiMedia.csproj", "{E8C077D2-8EF3-4FD6-A2FC-BB6839C34FA1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E8C077D2-8EF3-4FD6-A2FC-BB6839C34FA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8C077D2-8EF3-4FD6-A2FC-BB6839C34FA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8C077D2-8EF3-4FD6-A2FC-BB6839C34FA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8C077D2-8EF3-4FD6-A2FC-BB6839C34FA1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {83BDFE01-1938-40F0-B622-B5B02C250C71}
+	EndGlobalSection
+EndGlobal
