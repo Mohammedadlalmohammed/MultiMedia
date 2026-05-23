@@ -1,3 +1,4 @@
+using System.Windows.Forms;
 using Emgu.CV;
 using Emgu.CV.CvEnum;
 using Emgu.CV.Structure;
@@ -37,6 +38,7 @@ namespace MultiMedia
         {
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
+                fileName = openFileDialog1.FileName;
                 originalImage = CvInvoke.Imread(openFileDialog1.FileName);
                 imageBox1.Image = originalImage;
             }
@@ -79,6 +81,9 @@ namespace MultiMedia
                     break;
                 case "CMYK":
                     newImage = Bgr2Cmyk();
+                    break;
+                case "RGB":
+                    originalImage.CopyTo(newImage);
                     break;
                 default: return;
             }
@@ -123,9 +128,11 @@ namespace MultiMedia
         {
             int temp = (brightness1.Maximum / 2);
             int brightness = (int)((brightness1.Value - temp) * 200.0 / temp);
-            Mat newImage = new Mat();
-            CvInvoke.Add(originalImage, new ScalarArray(brightness), newImage);
-            imageBox1.Image = newImage;
+            //Mat newImage = new Mat();
+            //CvInvoke.Add(originalImage, new ScalarArray(brightness), newImage);
+            //imageBox1.Image = newImage;
+            brightnessScalarArray = new ScalarArray(brightness);
+            temp11();
         }
 
         private void contrast1_ValueChanged(object sender, EventArgs e)
@@ -141,9 +148,11 @@ namespace MultiMedia
             {
                 contrast = (float)((value * 7.0 + temp) / temp);
             }
-            Mat newImage = new Mat();
-            CvInvoke.Multiply(originalImage, new ScalarArray(contrast), newImage);
-            imageBox1.Image = newImage;
+            //Mat newImage = new Mat();
+            //CvInvoke.Multiply(originalImage, new ScalarArray(contrast), newImage);
+            //imageBox1.Image = newImage;
+            contrastScalarArray = new ScalarArray(contrast);
+            temp11();
         }
         private void red_ValueChanged(object sender, EventArgs e)
         {
@@ -158,9 +167,10 @@ namespace MultiMedia
             {
                 red = (float)((value * 7.0 + temp) / temp);
             }
-            Mat newImage = new Mat();
-            CvInvoke.Multiply(originalImage, new ScalarArray(new MCvScalar(1, 1, red)), newImage);
-            imageBox1.Image = newImage;
+            //Mat newImage = new Mat();
+            //CvInvoke.Multiply(originalImage, new ScalarArray(new MCvScalar(1, 1, red)), newImage);
+            redScalarArray = new ScalarArray(new MCvScalar(1, 1, red));
+            temp11();
         }
         private void blue_ValueChanged(object sender, EventArgs e)
         {
@@ -175,9 +185,11 @@ namespace MultiMedia
             {
                 blue = (float)((value * 7.0 + temp) / temp);
             }
-            Mat newImage = new Mat();
-            CvInvoke.Multiply(originalImage, new ScalarArray(new MCvScalar(blue, 1, 1)), newImage);
-            imageBox1.Image = newImage;
+            //Mat newImage = new Mat();
+            //CvInvoke.Multiply(originalImage, new ScalarArray(new MCvScalar(blue, 1, 1)), newImage);
+            //imageBox1.Image = newImage;
+            blueScalarArray = new ScalarArray(new MCvScalar(blue, 1, 1));
+            temp11();
         }
         private void green_ValueChanged(object sender, EventArgs e)
         {
@@ -192,9 +204,76 @@ namespace MultiMedia
             {
                 green = (float)((value * 7.0 + temp) / temp);
             }
+            //Mat newImage = new Mat();
+            //CvInvoke.Multiply(originalImage, new ScalarArray(new MCvScalar(1, green, 1)), newImage);
+            //imageBox1.Image = newImage;
+            greenScalarArray = new ScalarArray(new MCvScalar(1, green, 1));
+            temp11();
+        }
+
+        private void imageBox1_LoadCompleted(object sender, System.ComponentModel.AsyncCompletedEventArgs e)
+        {
+
+        }
+        private void temp11()
+        {
             Mat newImage = new Mat();
-            CvInvoke.Multiply(originalImage, new ScalarArray(new MCvScalar(1, green, 1)), newImage);
+            CvInvoke.Multiply(originalImage, greenScalarArray, newImage);
+            CvInvoke.Multiply(newImage, redScalarArray, newImage);
+            CvInvoke.Multiply(newImage, blueScalarArray, newImage);
+            CvInvoke.Add(newImage, brightnessScalarArray, newImage);
+            CvInvoke.Multiply(newImage, contrastScalarArray, newImage);
             imageBox1.Image = newImage;
+        }
+
+        private void saveAsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (imageBox1.Image == null) return;
+            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                CvInvoke.Imwrite(saveFileDialog1.FileName, imageBox1.Image);
+            }
+        }
+
+        private void Reset_Click(object sender, EventArgs e)
+        {
+            imageBox1.Image = originalImage;
+            red1.Value = 100;
+            blue1.Value = 100;
+            contrast1.Value = 100;
+            brightness1.Value = 100;
+            green1.Value = 100;
+        }
+
+        private void saveToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (imageBox1.Image == null) return;
+            CvInvoke.Imwrite(fileName, imageBox1.Image);
+        }
+
+        private void quantizationToolStripMenuItem_DropDownItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            Mat processedImage = new Mat();
+            double divideWith = 255.0 / (int.Parse(e.ClickedItem.Text) - 1);
+            MCvScalar colorScalar = new MCvScalar(divideWith, divideWith, divideWith);
+            MCvScalar halfColorScalar = new MCvScalar(divideWith / 2, divideWith / 2, divideWith / 2);
+            CvInvoke.Divide(originalImage, new ScalarArray(colorScalar), processedImage);
+            CvInvoke.Multiply(processedImage, new ScalarArray(colorScalar), processedImage);
+            CvInvoke.Add(processedImage, new ScalarArray(halfColorScalar), processedImage);
+            imageBox1.Image = processedImage;
+            foreach (ToolStripMenuItem item in quantizationToolStripMenuItem.DropDownItems)
+            {
+                if (item.Text != e.ClickedItem.Text)
+                {
+                    item.Checked = false;
+                    item.CheckState = CheckState.Unchecked;
+                }
+                else
+                {
+                    item.Checked = true;
+                    item.CheckState = CheckState.Checked;
+                }
+            }
         }
     }
 }
