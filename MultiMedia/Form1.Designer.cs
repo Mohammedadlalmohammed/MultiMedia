@@ -5,16 +5,16 @@ namespace MultiMedia
 {
     partial class Form1
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
             {
@@ -23,16 +23,15 @@ namespace MultiMedia
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             menuStrip1 = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
             openToolStripMenuItem = new ToolStripMenuItem();
@@ -44,6 +43,7 @@ namespace MultiMedia
             yUVToolStripMenuItem = new ToolStripMenuItem();
             hSVToolStripMenuItem = new ToolStripMenuItem();
             cMYKToolStripMenuItem = new ToolStripMenuItem();
+            rGBToolStripMenuItem = new ToolStripMenuItem();
             quantizationToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripMenuItem();
             toolStripMenuItem3 = new ToolStripMenuItem();
@@ -57,24 +57,19 @@ namespace MultiMedia
             splitContainer1 = new SplitContainer();
             imageBox1 = new Emgu.CV.UI.ImageBox();
             Reset = new Button();
-            blue1 = new TrackBar();
-            green1 = new TrackBar();
-            brightness1 = new TrackBar();
-            red1 = new TrackBar();
-            contrast1 = new TrackBar();
+            channel3TrackBar = new TrackBar();
+            channel2TrackBar = new TrackBar();
+            channel1TrackBar = new TrackBar();
             saveFileDialog1 = new SaveFileDialog();
-            rGBToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)imageBox1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)blue1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)green1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)brightness1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)red1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)contrast1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)channel3TrackBar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)channel2TrackBar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)channel1TrackBar).BeginInit();
             SuspendLayout();
             // 
             // menuStrip1
@@ -129,32 +124,40 @@ namespace MultiMedia
             // yCbCrToolStripMenuItem
             // 
             yCbCrToolStripMenuItem.Name = "yCbCrToolStripMenuItem";
-            yCbCrToolStripMenuItem.Size = new Size(224, 26);
+            yCbCrToolStripMenuItem.Size = new Size(131, 26);
             yCbCrToolStripMenuItem.Text = "YCbCr";
             // 
             // lABToolStripMenuItem
             // 
             lABToolStripMenuItem.Name = "lABToolStripMenuItem";
-            lABToolStripMenuItem.Size = new Size(224, 26);
+            lABToolStripMenuItem.Size = new Size(131, 26);
             lABToolStripMenuItem.Text = "LAB";
             // 
             // yUVToolStripMenuItem
             // 
             yUVToolStripMenuItem.Name = "yUVToolStripMenuItem";
-            yUVToolStripMenuItem.Size = new Size(224, 26);
+            yUVToolStripMenuItem.Size = new Size(131, 26);
             yUVToolStripMenuItem.Text = "YUV";
             // 
             // hSVToolStripMenuItem
             // 
             hSVToolStripMenuItem.Name = "hSVToolStripMenuItem";
-            hSVToolStripMenuItem.Size = new Size(224, 26);
+            hSVToolStripMenuItem.Size = new Size(131, 26);
             hSVToolStripMenuItem.Text = "HSV";
             // 
             // cMYKToolStripMenuItem
             // 
             cMYKToolStripMenuItem.Name = "cMYKToolStripMenuItem";
-            cMYKToolStripMenuItem.Size = new Size(224, 26);
+            cMYKToolStripMenuItem.Size = new Size(131, 26);
             cMYKToolStripMenuItem.Text = "CMYK";
+            // 
+            // rGBToolStripMenuItem
+            // 
+            rGBToolStripMenuItem.Checked = true;
+            rGBToolStripMenuItem.CheckState = CheckState.Checked;
+            rGBToolStripMenuItem.Name = "rGBToolStripMenuItem";
+            rGBToolStripMenuItem.Size = new Size(131, 26);
+            rGBToolStripMenuItem.Text = "RGB";
             // 
             // quantizationToolStripMenuItem
             // 
@@ -208,6 +211,8 @@ namespace MultiMedia
             // 
             // toolStripMenuItem9
             // 
+            toolStripMenuItem9.Checked = true;
+            toolStripMenuItem9.CheckState = CheckState.Checked;
             toolStripMenuItem9.Name = "toolStripMenuItem9";
             toolStripMenuItem9.Size = new Size(116, 26);
             toolStripMenuItem9.Text = "256";
@@ -215,7 +220,6 @@ namespace MultiMedia
             // openFileDialog1
             // 
             openFileDialog1.FileName = "openFileDialog1";
-            openFileDialog1.Filter = resources.GetString("openFileDialog1.Filter");
             openFileDialog1.FilterIndex = 11;
             // 
             // splitContainer1
@@ -232,11 +236,9 @@ namespace MultiMedia
             // splitContainer1.Panel2
             // 
             splitContainer1.Panel2.Controls.Add(Reset);
-            splitContainer1.Panel2.Controls.Add(blue1);
-            splitContainer1.Panel2.Controls.Add(green1);
-            splitContainer1.Panel2.Controls.Add(brightness1);
-            splitContainer1.Panel2.Controls.Add(red1);
-            splitContainer1.Panel2.Controls.Add(contrast1);
+            splitContainer1.Panel2.Controls.Add(channel3TrackBar);
+            splitContainer1.Panel2.Controls.Add(channel2TrackBar);
+            splitContainer1.Panel2.Controls.Add(channel1TrackBar);
             splitContainer1.Panel2MinSize = 40;
             splitContainer1.Size = new Size(982, 925);
             splitContainer1.SplitterDistance = 800;
@@ -253,7 +255,6 @@ namespace MultiMedia
             imageBox1.SizeMode = PictureBoxSizeMode.Zoom;
             imageBox1.TabIndex = 2;
             imageBox1.TabStop = false;
-            imageBox1.LoadCompleted += imageBox1_LoadCompleted;
             imageBox1.DragDrop += imageBox1_DragDrop;
             imageBox1.DragEnter += imageBox1_DragEnter;
             // 
@@ -267,71 +268,38 @@ namespace MultiMedia
             Reset.UseVisualStyleBackColor = true;
             Reset.Click += Reset_Click;
             // 
-            // blue1
+            // channel3TrackBar
             // 
-            blue1.Location = new Point(56, 200);
-            blue1.Maximum = 200;
-            blue1.Name = "blue1";
-            blue1.Orientation = Orientation.Vertical;
-            blue1.Size = new Size(56, 200);
-            blue1.TabIndex = 6;
-            blue1.Value = 100;
-            blue1.ValueChanged += blue_ValueChanged;
+            channel3TrackBar.Location = new Point(112, 0);
+            channel3TrackBar.Maximum = 200;
+            channel3TrackBar.Name = "channel3TrackBar";
+            channel3TrackBar.Orientation = Orientation.Vertical;
+            channel3TrackBar.Size = new Size(56, 200);
+            channel3TrackBar.TabIndex = 3;
+            channel3TrackBar.Value = 100;
+            channel3TrackBar.ValueChanged += channel3_ValueChanged;
             // 
-            // green1
+            // channel2TrackBar
             // 
-            green1.Location = new Point(0, 200);
-            green1.Maximum = 200;
-            green1.Name = "green1";
-            green1.Orientation = Orientation.Vertical;
-            green1.Size = new Size(56, 200);
-            green1.TabIndex = 5;
-            green1.Value = 100;
-            green1.ValueChanged += green_ValueChanged;
+            channel2TrackBar.Location = new Point(56, 0);
+            channel2TrackBar.Maximum = 200;
+            channel2TrackBar.Name = "channel2TrackBar";
+            channel2TrackBar.Orientation = Orientation.Vertical;
+            channel2TrackBar.Size = new Size(56, 200);
+            channel2TrackBar.TabIndex = 2;
+            channel2TrackBar.Value = 100;
+            channel2TrackBar.ValueChanged += channel2_ValueChanged;
             // 
-            // brightness1
+            // channel1TrackBar
             // 
-            brightness1.Location = new Point(56, 0);
-            brightness1.Maximum = 200;
-            brightness1.Name = "brightness1";
-            brightness1.Orientation = Orientation.Vertical;
-            brightness1.Size = new Size(56, 200);
-            brightness1.TabIndex = 4;
-            brightness1.Value = 100;
-            brightness1.ValueChanged += brightness1_ValueChanged;
-            // 
-            // red1
-            // 
-            red1.Location = new Point(112, 0);
-            red1.Maximum = 200;
-            red1.Name = "red1";
-            red1.Orientation = Orientation.Vertical;
-            red1.Size = new Size(56, 200);
-            red1.TabIndex = 3;
-            red1.Value = 100;
-            red1.ValueChanged += red_ValueChanged;
-            // 
-            // contrast1
-            // 
-            contrast1.LargeChange = 8;
-            contrast1.Location = new Point(0, 0);
-            contrast1.Maximum = 200;
-            contrast1.Name = "contrast1";
-            contrast1.Orientation = Orientation.Vertical;
-            contrast1.Size = new Size(56, 200);
-            contrast1.TabIndex = 2;
-            contrast1.Value = 100;
-            contrast1.ValueChanged += contrast1_ValueChanged;
-            // 
-            // saveFileDialog1
-            // 
-            saveFileDialog1.Filter = resources.GetString("saveFileDialog1.Filter");
-            // 
-            // rGBToolStripMenuItem
-            // 
-            rGBToolStripMenuItem.Name = "rGBToolStripMenuItem";
-            rGBToolStripMenuItem.Size = new Size(224, 26);
-            rGBToolStripMenuItem.Text = "RGB";
+            channel1TrackBar.Location = new Point(0, 0);
+            channel1TrackBar.Maximum = 200;
+            channel1TrackBar.Name = "channel1TrackBar";
+            channel1TrackBar.Orientation = Orientation.Vertical;
+            channel1TrackBar.Size = new Size(56, 200);
+            channel1TrackBar.TabIndex = 1;
+            channel1TrackBar.Value = 100;
+            channel1TrackBar.ValueChanged += channel1_ValueChanged;
             // 
             // Form1
             // 
@@ -349,24 +317,22 @@ namespace MultiMedia
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)imageBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)blue1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)green1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)brightness1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)red1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)contrast1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)channel3TrackBar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)channel2TrackBar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)channel1TrackBar).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-        private string currentImageColor;
+        private string currentImageColor = "RGB";
         private Mat originalImage;
         private ScalarArray redScalarArray = new ScalarArray(new MCvScalar(1, 1, 1));
         private ScalarArray greenScalarArray = new ScalarArray(new MCvScalar(1, 1, 1));
         private ScalarArray blueScalarArray = new ScalarArray(new MCvScalar(1, 1, 1));
-        private ScalarArray contrastScalarArray = new ScalarArray(new MCvScalar(1, 1, 1));
-        private ScalarArray brightnessScalarArray = new ScalarArray(new MCvScalar(0, 0, 0));
-        private MenuStrip menuStrip1;
+        //private ScalarArray contrastScalarArray = new ScalarArray(new MCvScalar(1, 1, 1));
+        //private ScalarArray brightnessScalarArray = new ScalarArray(new MCvScalar(0, 0, 0));
+        private MenuStrip menuStrip1;
         private ToolStripMenuItem fileToolStripMenuItem;
         private ToolStripMenuItem openToolStripMenuItem;
         private OpenFileDialog openFileDialog1;
@@ -378,11 +344,9 @@ namespace MultiMedia
         private ToolStripMenuItem cMYKToolStripMenuItem;
         private SplitContainer splitContainer1;
         private Emgu.CV.UI.ImageBox imageBox1;
-        private TrackBar brightness1;
-        private TrackBar red1;
-        private TrackBar contrast1;
-        private TrackBar blue1;
-        private TrackBar green1;
+        private TrackBar channel1TrackBar;
+        private TrackBar channel3TrackBar;
+        private TrackBar channel2TrackBar;
         private ToolStripMenuItem saveAsToolStripMenuItem;
         private SaveFileDialog saveFileDialog1;
         private Button Reset;
@@ -398,5 +362,22 @@ namespace MultiMedia
         private ToolStripMenuItem toolStripMenuItem8;
         private ToolStripMenuItem toolStripMenuItem9;
         private ToolStripMenuItem rGBToolStripMenuItem;
+        // قيم افتراضية: القناة الأولى (مثل H) نجمع عليها 0، القناتين الثانية والثالثة نضرب بـ 1.0 (بدون تغيير)
+        private float ch1Val = 0.0f;
+        private float ch2Val = 0.0f;
+        private float ch3Val = 0.0f;
+
+        // مصفوفات السطوع والتباين الافتراضية لمنع الـ NullReferenceException
+        private ScalarArray brightnessScalarArray = new ScalarArray(0);
+        private ScalarArray contrastScalarArray = new ScalarArray(1.0);
+        private float channel1Offset = 0f;
+        private float channel1FactorForCMYK = 1.0f;
+        private float channel2Factor = 1.0f;
+        private float channel3Factor = 1.0f;
+        private float channel1Factor = 1.0f;
+        private float channel2Offset = 0f;
+        private float channel3Offset = 0f;
+        private double brightnessValue = 0;
+        private double contrastValue = 1.0;
     }
 }
