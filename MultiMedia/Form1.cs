@@ -38,9 +38,8 @@ namespace MultiMedia
         {
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
-                fileName = openFileDialog1.FileName;
-                originalImage = CvInvoke.Imread(openFileDialog1.FileName);
-                imageBox1.Image = originalImage;
+                String path = openFileDialog1.FileName;
+                if (path != null) { setImage(path); }
             }
         }
 
@@ -49,10 +48,19 @@ namespace MultiMedia
             string[] files = (string[])e.Data.GetData(DataFormats.FileDrop);
             if (files != null && files.Length > 0)
             {
-                originalImage = CvInvoke.Imread(files[0]);
-                imageBox1.Image = originalImage;
+                String path = files[0];
+                setImage(path);
             }
         }
+
+        private void setImage(String path)
+        {
+            fileName = path;
+            originalImage = CvInvoke.Imread(path);
+            currentImage = originalImage.Clone();
+            imageBox1.Image = currentImage;
+        }
+
 
         private void colorToolStripMenuItem_DropDownItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
@@ -237,19 +245,89 @@ namespace MultiMedia
 
         private void Reset_Click(object sender, EventArgs e)
         {
-            imageBox1.Image = originalImage;
-            red1.Value = 100;
-            blue1.Value = 100;
-            contrast1.Value = 100;
-            brightness1.Value = 100;
-            green1.Value = 100;
+            currentImage = originalImage.Clone();
+            imageBox1.Image = currentImage;
         }
 
         private void saveToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (imageBox1.Image == null) return;
-            CvInvoke.Imwrite(fileName, imageBox1.Image);
+            SaveImage();
         }
+
+        private void SaveImage()
+        {
+            if (imageBox1.Image == null)
+            {
+                MessageBox.Show(
+                    "No image to save.",
+                    "Warning",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            SaveFileDialog saveFileDialog1 = new SaveFileDialog();
+
+            saveFileDialog1.Filter =
+                "PNG Image|*.png|" +
+                "JPEG Image|*.jpg|" +
+                "Bitmap Image|*.bmp";
+
+            saveFileDialog1.Title = "Save Image";
+
+            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                string path = saveFileDialog1.FileName;
+
+                Mat image = (Mat)imageBox1.Image;
+
+                image.Save(path);
+
+                MessageBox.Show(
+                    "Image saved successfully!",
+                    "Saved",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+        }
+
+        private void Details_Click(object sender, EventArgs e) {
+            if (fileName == null)
+            {
+                MessageBox.Show(
+                "No image selected!",
+                "Warning",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+                );
+                return;
+            }
+            string path = fileName;
+
+            FileInfo file = new FileInfo(path);
+
+            string name = file.Name;
+            string extension = file.Extension;
+            long sizeBytes = file.Length;
+            DateTime created = file.CreationTime;
+            DateTime modified = file.LastWriteTime;
+
+            int width = originalImage.Width;
+            int height = originalImage.Height;
+
+            MessageBox.Show(
+                $"Name: {name}\n" +
+                $"Extension: {extension}\n" +
+                $"Size: {sizeBytes / 1024.0:F2} KB\n" +
+                $"Resolution: {width} x {height}\n" +
+                $"Created: {created}\n" +
+                $"Modified: {modified}"
+            );
+        }
+
 
         private void quantizationToolStripMenuItem_DropDownItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
@@ -275,5 +353,7 @@ namespace MultiMedia
                 }
             }
         }
+
     }
+
 }
