@@ -97,7 +97,6 @@ namespace MultiMedia
             if (originalImage == null) return;
             if (imageBox1.Image != null && imageBox1.Image != originalImage)
             {
-                var oldImg = imageBox1.Image;
                 imageBox1.Image = null;
             }
             switch (currentImageColor)
@@ -132,16 +131,11 @@ namespace MultiMedia
                     label2 = "green";
                     label3 = "red";
                     break;
-
             }
             Mat bgrProcessed = new Mat();
             originalImage.CopyTo(bgrProcessed);
             if (currentImageColor == "CMYK")
             {
-                Image<Bgr, byte> cmykImage = bgrProcessed.ToImage<Bgr, byte>();
-                byte[,,] data = cmykImage.Data;
-                int rows = data.GetLength(0);
-                int cols = data.GetLength(1);
                 CvInvoke.Subtract(new ScalarArray(255), bgrProcessed, bgrProcessed);
                 CvInvoke.Add(new ScalarArray(new MCvScalar((materialSlider2.Value - 100) * 3, (materialSlider3.Value - 100) * 3, (materialSlider1.Value - 100) * 3)), bgrProcessed, bgrProcessed);
                 CvInvoke.Subtract(new ScalarArray(255), bgrProcessed, bgrProcessed);
@@ -164,15 +158,7 @@ namespace MultiMedia
             {
                 Mat colorSpaceImage = new Mat();
                 CvInvoke.CvtColor(bgrProcessed, colorSpaceImage, targetConversion);
-                if (currentImageColor == "HSV")
-                {
-                    CvInvoke.Add(new ScalarArray(new MCvScalar((materialSlider2.Value - 100) * 3, (materialSlider3.Value - 100) * 3, (materialSlider1.Value - 100) * 3)), colorSpaceImage, colorSpaceImage);
-                }
-                else
-                {
-                    CvInvoke.Add(new ScalarArray(new MCvScalar((materialSlider2.Value - 100) * 3, (materialSlider3.Value - 100) * 3, (materialSlider1.Value - 100) * 3)), colorSpaceImage, colorSpaceImage);
-                }
-
+                CvInvoke.Add(new ScalarArray(new MCvScalar((materialSlider2.Value - 100) * 3, (materialSlider3.Value - 100) * 3, (materialSlider1.Value - 100) * 3)), colorSpaceImage, colorSpaceImage);
                 CvInvoke.CvtColor(colorSpaceImage, bgrProcessed, reverseConversion);
             }
             else if (currentImageColor == "RGB")
@@ -184,7 +170,8 @@ namespace MultiMedia
         }
         private void quantizationToolStripMenuItem_DropDownItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
-            divideWith = 255.0 / (int.Parse(e.ClickedItem.Text) - 1);
+            selectedColorCount = int.Parse(e.ClickedItem.Text);
+            divideWith = selectedColorCount >= 256 ? 1 : 255.0 / (selectedColorCount - 1);
             foreach (ToolStripMenuItem item in quantizationToolStripMenuItem.DropDownItems)
             {
                 item.Checked = (item.Text == e.ClickedItem.Text);
@@ -194,18 +181,11 @@ namespace MultiMedia
         }
         private void quantization()
         {
-            if (originalImage == null) return;
-            Mat processedImage = new Mat();
-            MCvScalar colorScalar = new MCvScalar(divideWith, divideWith, divideWith);
-            MCvScalar halfColorScalar = new MCvScalar(divideWith / 2, divideWith / 2, divideWith / 2);
-            using (ScalarArray sa1 = new ScalarArray(colorScalar)) CvInvoke.Divide(imageBox1.Image, sa1, processedImage);
-            using (ScalarArray sa2 = new ScalarArray(colorScalar)) CvInvoke.Multiply(processedImage, sa2, processedImage);
-            using (ScalarArray sa3 = new ScalarArray(halfColorScalar)) CvInvoke.Add(processedImage, sa3, processedImage);
-            imageBox1.Image = processedImage;
+            if (imageBox1.Image == null) return;
+            imageBox1.Image = KMeansColorQuantizer.Quantize((Mat)imageBox1.Image, selectedColorCount);
         }
         private void ResetSlidersAndVariables()
         {
-
             if (materialSlider1 != null) materialSlider1.Value = 100;
             if (materialSlider3 != null) materialSlider3.Value = 100;
             if (materialSlider2 != null) materialSlider2.Value = 100;
@@ -214,6 +194,8 @@ namespace MultiMedia
         {
             if (originalImage == null) return;
             ResetSlidersAndVariables();
+            selectedColorCount = 256;
+            divideWith = 1;
             foreach (ToolStripMenuItem item in quantizationToolStripMenuItem.DropDownItems)
             {
                 if (item.Text != "256")
@@ -260,7 +242,8 @@ namespace MultiMedia
 
         private void graph_3D_Click(object sender, EventArgs e)
         {
-            using (ColorInfoDialog dialog = new ColorInfoDialog())
+            Mat imageForGraph = imageBox1.Image as Mat ?? originalImage;
+            using (ColorInfoDialog dialog = new ColorInfoDialog(imageForGraph))
             {
                 dialog.ShowDialog(this);
             }
