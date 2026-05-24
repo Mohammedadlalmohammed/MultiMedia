@@ -194,31 +194,12 @@ namespace MultiMedia
             }
         }
 
-        private void Reset_Click(object sender, EventArgs e)
-        {
-            imageBox1.Image = originalImage;
-            red1.Value = 100;
-            blue1.Value = 100;
-            contrast1.Value = 100;
-            brightness1.Value = 100;
-            green1.Value = 100;
-        }
         private void quantization()
         {
             if (imageBox1.Image == null) return;
             CvInvoke.Imwrite(fileName, imageBox1.Image);
         }
 
-        private void quantizationToolStripMenuItem_DropDownItemClicked(object sender, ToolStripItemClickedEventArgs e)
-        {
-            Mat processedImage = new Mat();
-            MCvScalar colorScalar = new MCvScalar(divideWith, divideWith, divideWith);
-            MCvScalar halfColorScalar = new MCvScalar(divideWith / 2, divideWith / 2, divideWith / 2);
-            using (ScalarArray sa1 = new ScalarArray(colorScalar)) CvInvoke.Divide(imageBox1.Image, sa1, processedImage);
-            using (ScalarArray sa2 = new ScalarArray(colorScalar)) CvInvoke.Multiply(processedImage, sa2, processedImage);
-            using (ScalarArray sa3 = new ScalarArray(halfColorScalar)) CvInvoke.Add(processedImage, sa3, processedImage);
-            imageBox1.Image = processedImage;
-        }
         private void ResetSlidersAndVariables()
         {
 
