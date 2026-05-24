@@ -3,6 +3,7 @@ using Emgu.CV.CvEnum;
 using Emgu.CV.Structure;
 using Emgu.CV.Util;
 using MaterialSkin.Controls;
+using NAudio.Wave;
 namespace MultiMedia
 {
     public partial class Form1 : Form
@@ -99,6 +100,40 @@ namespace MultiMedia
                 var oldImg = imageBox1.Image;
                 imageBox1.Image = null;
             }
+            switch (currentImageColor)
+            {
+                case "HSV":
+                    label1 = "Hue";
+                    label2 = "Saturation";
+                    label3 = "Value";
+                    break;
+                case "YCbCr":
+                    label1 = "Luminance";
+                    label2 = "Chroma Blue";
+                    label3 = "Chroma Red";
+                    break;
+                case "LAB":
+                    label1 = "Lightness";
+                    label2 = "Green-Red axis";
+                    label3 = "Blue-Yellow axis";
+                    break;
+                case "YUV":
+                    label1 = "Luminance";
+                    label2 = "Chroma Blue";
+                    label3 = "Chroma Red";
+                    break;
+                case "CMYK":
+                    label1 = "Cyan";
+                    label2 = "Magenta";
+                    label3 = "Yellow";
+                    break;
+                case "RGB":
+                    label1 = "blue";
+                    label2 = "green";
+                    label3 = "red";
+                    break;
+
+            }
             Mat bgrProcessed = new Mat();
             originalImage.CopyTo(bgrProcessed);
             if (currentImageColor == "CMYK")
@@ -132,8 +167,6 @@ namespace MultiMedia
                 if (currentImageColor == "HSV")
                 {
                     CvInvoke.Add(new ScalarArray(new MCvScalar((materialSlider2.Value - 100) * 3, (materialSlider3.Value - 100) * 3, (materialSlider1.Value - 100) * 3)), colorSpaceImage, colorSpaceImage);
-
-
                 }
                 else
                 {

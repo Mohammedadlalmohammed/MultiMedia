@@ -400,6 +400,9 @@ namespace MultiMedia
         private MaterialSlider materialSlider1;
         private MaterialSlider materialSlider2;
         private MaterialSlider materialSlider3;
+        private string label1;
+        private string label2;
+        private string label3;
         private ToolStripMenuItem saveAsToolStripMenuItem;
         private SaveFileDialog saveFileDialog1;
         private string fileName;
