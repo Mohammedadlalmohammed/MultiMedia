@@ -1,12 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
+using Emgu.CV;
+using Emgu.CV.Structure;
 
 namespace MultiMedia
 {
     public class RgbCubePanel : UserControl
     {
+        private const int MaxImageGraphPoints = 6000;
         private List<Point3D> _pixelPoints = new List<Point3D>();
         private double viewAngleX = 45;
         private double viewAngleY = -45;
@@ -64,6 +67,22 @@ namespace MultiMedia
             Invalidate();
         }
 
+        public void setImageColorVisualMode(Mat image, bool isHSV)
+        {
+            if (image == null || image.IsEmpty) return;
+
+            is2DHSV = false;
+            if (isHSV)
+            {
+                CreateImageHSVPoints(image);
+            }
+            else
+            {
+                CreateImageRGBPoints(image);
+            }
+            Invalidate();
+        }
+
         private void handleCreateColors(bool isHSV)
         {
             if (isHSV)
@@ -95,6 +114,67 @@ namespace MultiMedia
                     }
                 }
             }
+        }
+
+        private void CreateImageRGBPoints(Mat image)
+        {
+            _pixelPoints.Clear();
+            using Image<Bgr, byte> imageData = image.ToImage<Bgr, byte>();
+            byte[,,] data = imageData.Data;
+
+            int rows = data.GetLength(0);
+            int cols = data.GetLength(1);
+            int stride = GetImageSampleStride(rows, cols);
+
+            for (int y = 0; y < rows; y += stride)
+            {
+                for (int x = 0; x < cols; x += stride)
+                {
+                    byte b = data[y, x, 0];
+                    byte g = data[y, x, 1];
+                    byte r = data[y, x, 2];
+                    Color color = Color.FromArgb(r, g, b);
+                    _pixelPoints.Add(new Point3D(r, g, b, color));
+                }
+            }
+        }
+
+        private void CreateImageHSVPoints(Mat image)
+        {
+            _pixelPoints.Clear();
+            using Image<Bgr, byte> imageData = image.ToImage<Bgr, byte>();
+            byte[,,] data = imageData.Data;
+
+            int rows = data.GetLength(0);
+            int cols = data.GetLength(1);
+            int stride = GetImageSampleStride(rows, cols);
+            double maxRadius = 127.5;
+
+            for (int y = 0; y < rows; y += stride)
+            {
+                for (int x = 0; x < cols; x += stride)
+                {
+                    byte b = data[y, x, 0];
+                    byte g = data[y, x, 1];
+                    byte r = data[y, x, 2];
+                    Color color = Color.FromArgb(r, g, b);
+
+                    color_conversion.ColorToHsv(color, out double hue, out double saturation, out double value);
+                    double radians = hue * Math.PI / 180.0;
+                    double radius = saturation * maxRadius;
+                    double pointX = 127.5 + radius * Math.Cos(radians);
+                    double pointZ = 127.5 + radius * Math.Sin(radians);
+                    double pointY = value * 255.0;
+
+                    _pixelPoints.Add(new Point3D(pointX, pointY, pointZ, color));
+                }
+            }
+        }
+
+        private int GetImageSampleStride(int rows, int cols)
+        {
+            int totalPixels = Math.Max(1, rows * cols);
+            return Math.Max(1, (int)Math.Ceiling(Math.Sqrt(totalPixels / (double)MaxImageGraphPoints)));
         }
 
         private void Create2DHSVPoints()
@@ -259,7 +339,7 @@ namespace MultiMedia
                 return;
             }
 
-            int sphereRadius = 4;
+            int sphereRadius = _pixelPoints.Count > 1000 ? 2 : 4;
             int diameter = sphereRadius * 2;
 
             foreach (var pt in _pixelPoints)
@@ -273,20 +353,9 @@ namespace MultiMedia
                     diameter
                 );
 
-                using (System.Drawing.Drawing2D.GraphicsPath path = new System.Drawing.Drawing2D.GraphicsPath())
+                using (SolidBrush brush = new SolidBrush(pt.Color))
                 {
-                    path.AddEllipse(sphereBounds);
-                    using (System.Drawing.Drawing2D.PathGradientBrush pgb = new System.Drawing.Drawing2D.PathGradientBrush(path))
-                    {
-                        pgb.CenterColor = Color.White;
-                        pgb.SurroundColors = new Color[] { pt.Color };
-                        pgb.CenterPoint = new PointF(
-                            screenPosition.X - (sphereRadius * 0.3f),
-                            screenPosition.Y - (sphereRadius * 0.3f)
-                        );
-
-                        g.FillEllipse(pgb, sphereBounds);
-                    }
+                    g.FillEllipse(brush, sphereBounds);
                 }
             }
         }
