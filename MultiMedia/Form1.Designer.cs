@@ -4,21 +4,13 @@ using FluentSharp.WinForms;
 using MaterialSkin.Controls;
 using O2.DotNetWrappers.ExtensionMethods;
 
-
 namespace MultiMedia
 {
     partial class Form1
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
+        protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
             {
@@ -27,13 +19,9 @@ namespace MultiMedia
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
+        private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
@@ -67,6 +55,9 @@ namespace MultiMedia
             materialLabel2 = new MaterialLabel();
             materialSlider1 = new MaterialSlider();
             materialLabel1 = new MaterialLabel();
+            Reset = new Button();
+            details_button = new Button();
+            graph_3D = new Button();
             saveFileDialog1 = new SaveFileDialog();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -241,6 +232,9 @@ namespace MultiMedia
             // 
             // splitContainer1.Panel2
             // 
+            splitContainer1.Panel2.Controls.Add(graph_3D);
+            splitContainer1.Panel2.Controls.Add(details_button);
+            splitContainer1.Panel2.Controls.Add(Reset);
             splitContainer1.Panel2.Controls.Add(materialSlider3);
             splitContainer1.Panel2.Controls.Add(materialLabel3);
             splitContainer1.Panel2.Controls.Add(materialSlider2);
@@ -354,6 +348,39 @@ namespace MultiMedia
             materialLabel1.Text = "100";
             materialLabel1.TextAlign = ContentAlignment.TopCenter;
             // 
+            // Reset
+            // 
+            Reset.AutoSize = true;
+            Reset.Location = new Point(8, 210);
+            Reset.Name = "Reset";
+            Reset.Size = new Size(75, 30);
+            Reset.TabIndex = 10;
+            Reset.Text = "Reset";
+            Reset.UseVisualStyleBackColor = true;
+            Reset.Click += Reset_Click;
+            // 
+            // details_button
+            // 
+            details_button.AutoSize = true;
+            details_button.Location = new Point(89, 210);
+            details_button.Name = "details_button";
+            details_button.Size = new Size(75, 30);
+            details_button.TabIndex = 11;
+            details_button.Text = "Details";
+            details_button.UseVisualStyleBackColor = true;
+            details_button.Click += Details_Click;
+            // 
+            // graph_3D
+            // 
+            graph_3D.AutoSize = true;
+            graph_3D.Location = new Point(8, 250);
+            graph_3D.Name = "graph_3D";
+            graph_3D.Size = new Size(156, 30);
+            graph_3D.TabIndex = 12;
+            graph_3D.Text = "3D Graph";
+            graph_3D.UseVisualStyleBackColor = true;
+            graph_3D.Click += graph_3D_Click;
+            // 
             // saveFileDialog1
             // 
             saveFileDialog1.Filter = resources.GetString("saveFileDialog1.Filter");
@@ -370,6 +397,7 @@ namespace MultiMedia
             menuStrip1.PerformLayout();
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);
+            splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)imageBox1).EndInit();
@@ -383,9 +411,7 @@ namespace MultiMedia
         private ScalarArray redScalarArray = new ScalarArray(new MCvScalar(1, 1, 1));
         private ScalarArray greenScalarArray = new ScalarArray(new MCvScalar(1, 1, 1));
         private ScalarArray blueScalarArray = new ScalarArray(new MCvScalar(1, 1, 1));
-        //private ScalarArray contrastScalarArray = new ScalarArray(new MCvScalar(1, 1, 1));
-        //private ScalarArray brightnessScalarArray = new ScalarArray(new MCvScalar(0, 0, 0));
-        private MenuStrip menuStrip1;
+        private MenuStrip menuStrip1;
         private ToolStripMenuItem fileToolStripMenuItem;
         private ToolStripMenuItem openToolStripMenuItem;
         private OpenFileDialog openFileDialog1;
@@ -421,5 +447,8 @@ namespace MultiMedia
         private MaterialLabel materialLabel1;
         private MaterialLabel materialLabel3;
         private MaterialLabel materialLabel2;
+        private Button Reset;
+        private Button details_button;
+        private Button graph_3D;
     }
 }
