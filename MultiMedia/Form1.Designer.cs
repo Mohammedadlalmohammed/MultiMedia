@@ -57,6 +57,7 @@ namespace MultiMedia
             openFileDialog1 = new OpenFileDialog();
             splitContainer1 = new SplitContainer();
             imageBox1 = new Emgu.CV.UI.ImageBox();
+            details_button = new Button();
             Reset = new Button();
             blue1 = new TrackBar();
             green1 = new TrackBar();
@@ -64,7 +65,7 @@ namespace MultiMedia
             red1 = new TrackBar();
             contrast1 = new TrackBar();
             saveFileDialog1 = new SaveFileDialog();
-            details_button = new Button();
+            graph_3D = new Button();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
@@ -238,6 +239,7 @@ namespace MultiMedia
             // 
             // splitContainer1.Panel2
             // 
+            splitContainer1.Panel2.Controls.Add(graph_3D);
             splitContainer1.Panel2.Controls.Add(details_button);
             splitContainer1.Panel2.Controls.Add(Reset);
             splitContainer1.Panel2.Controls.Add(blue1);
@@ -264,6 +266,17 @@ namespace MultiMedia
             imageBox1.LoadCompleted += imageBox1_LoadCompleted;
             imageBox1.DragDrop += imageBox1_DragDrop;
             imageBox1.DragEnter += imageBox1_DragEnter;
+            // 
+            // details_button
+            // 
+            details_button.AutoSize = true;
+            details_button.Location = new Point(91, 500);
+            details_button.Name = "details_button";
+            details_button.Size = new Size(84, 29);
+            details_button.TabIndex = 8;
+            details_button.Text = "Details";
+            details_button.UseVisualStyleBackColor = true;
+            details_button.Click += Details_Click;
             // 
             // Reset
             // 
@@ -336,16 +349,15 @@ namespace MultiMedia
             // 
             saveFileDialog1.Filter = resources.GetString("saveFileDialog1.Filter");
             // 
-            // details_button
+            // graph_3D
             // 
-            details_button.AutoSize = true;
-            details_button.Location = new Point(91, 500);
-            details_button.Name = "details_button";
-            details_button.Size = new Size(84, 29);
-            details_button.TabIndex = 8;
-            details_button.Text = "Details";
-            details_button.UseVisualStyleBackColor = true;
-            details_button.Click += Details_Click;
+            graph_3D.Location = new Point(0, 535);
+            graph_3D.Name = "graph_3D";
+            graph_3D.Size = new Size(85, 23);
+            graph_3D.TabIndex = 9;
+            graph_3D.Text = "3D Graph";
+            graph_3D.UseVisualStyleBackColor = true;
+            graph_3D.Click += graph_3D_Click;
             // 
             // Form1
             // 
@@ -414,5 +426,7 @@ namespace MultiMedia
         private ToolStripMenuItem toolStripMenuItem9;
         private ToolStripMenuItem rGBToolStripMenuItem;
         private Button details_button;
+        private RgbCubePanel rgbPanel;
+        private Button graph_3D;
     }
 }

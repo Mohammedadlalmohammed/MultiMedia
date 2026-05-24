@@ -1,4 +1,5 @@
 using System.Windows.Forms;
+using System.Drawing;
 using Emgu.CV;
 using Emgu.CV.CvEnum;
 using Emgu.CV.Structure;
@@ -294,7 +295,8 @@ namespace MultiMedia
             }
         }
 
-        private void Details_Click(object sender, EventArgs e) {
+        private void Details_Click(object sender, EventArgs e)
+        {
             if (fileName == null)
             {
                 MessageBox.Show(
@@ -354,6 +356,15 @@ namespace MultiMedia
             }
         }
 
+        private void graph_3D_Click(object sender, EventArgs e)
+        {
+            // Instantiate our sleek custom dialog window passing the 3D values and color object
+            using (ColorInfoDialog dialog = new ColorInfoDialog())
+            {
+                // ShowDialog blocks the main window until the user hits OK, making it a true Modal Dialog
+                dialog.ShowDialog(this);
+            }
+        }
     }
 
 }
