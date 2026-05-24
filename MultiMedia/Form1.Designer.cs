@@ -1,5 +1,9 @@
 ﻿using Emgu.CV;
 using Emgu.CV.Structure;
+using FluentSharp.WinForms;
+using MaterialSkin.Controls;
+using O2.DotNetWrappers.ExtensionMethods;
+
 
 namespace MultiMedia
 {
@@ -32,6 +36,7 @@ namespace MultiMedia
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             menuStrip1 = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
             openToolStripMenuItem = new ToolStripMenuItem();
@@ -56,10 +61,12 @@ namespace MultiMedia
             openFileDialog1 = new OpenFileDialog();
             splitContainer1 = new SplitContainer();
             imageBox1 = new Emgu.CV.UI.ImageBox();
-            Reset = new Button();
-            channel3TrackBar = new TrackBar();
-            channel2TrackBar = new TrackBar();
-            channel1TrackBar = new TrackBar();
+            materialSlider2 = new MaterialSlider();
+            materialLabel3 = new MaterialLabel();
+            materialSlider3 = new MaterialSlider();
+            materialLabel2 = new MaterialLabel();
+            materialSlider1 = new MaterialSlider();
+            materialLabel1 = new MaterialLabel();
             saveFileDialog1 = new SaveFileDialog();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -67,9 +74,6 @@ namespace MultiMedia
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)imageBox1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)channel3TrackBar).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)channel2TrackBar).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)channel1TrackBar).BeginInit();
             SuspendLayout();
             // 
             // menuStrip1
@@ -91,6 +95,7 @@ namespace MultiMedia
             // 
             // openToolStripMenuItem
             // 
+            openToolStripMenuItem.ForeColor = Color.Black;
             openToolStripMenuItem.Name = "openToolStripMenuItem";
             openToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.O;
             openToolStripMenuItem.Size = new Size(231, 26);
@@ -220,6 +225,7 @@ namespace MultiMedia
             // openFileDialog1
             // 
             openFileDialog1.FileName = "openFileDialog1";
+            openFileDialog1.Filter = resources.GetString("openFileDialog1.Filter");
             openFileDialog1.FilterIndex = 11;
             // 
             // splitContainer1
@@ -235,10 +241,12 @@ namespace MultiMedia
             // 
             // splitContainer1.Panel2
             // 
-            splitContainer1.Panel2.Controls.Add(Reset);
-            splitContainer1.Panel2.Controls.Add(channel3TrackBar);
-            splitContainer1.Panel2.Controls.Add(channel2TrackBar);
-            splitContainer1.Panel2.Controls.Add(channel1TrackBar);
+            splitContainer1.Panel2.Controls.Add(materialSlider3);
+            splitContainer1.Panel2.Controls.Add(materialLabel3);
+            splitContainer1.Panel2.Controls.Add(materialSlider2);
+            splitContainer1.Panel2.Controls.Add(materialLabel2);
+            splitContainer1.Panel2.Controls.Add(materialSlider1);
+            splitContainer1.Panel2.Controls.Add(materialLabel1);
             splitContainer1.Panel2MinSize = 40;
             splitContainer1.Size = new Size(982, 925);
             splitContainer1.SplitterDistance = 800;
@@ -258,48 +266,97 @@ namespace MultiMedia
             imageBox1.DragDrop += imageBox1_DragDrop;
             imageBox1.DragEnter += imageBox1_DragEnter;
             // 
-            // Reset
+            // materialSlider2
             // 
-            Reset.Location = new Point(0, 500);
-            Reset.Name = "Reset";
-            Reset.Size = new Size(94, 29);
-            Reset.TabIndex = 7;
-            Reset.Text = "Reset";
-            Reset.UseVisualStyleBackColor = true;
-            Reset.Click += Reset_Click;
+            materialSlider2.Depth = 0;
+            materialSlider2.Dock = DockStyle.Top;
+            materialSlider2.ForeColor = Color.FromArgb(222, 0, 0, 0);
+            materialSlider2.Location = new Point(0, 78);
+            materialSlider2.MouseState = MaterialSkin.MouseState.HOVER;
+            materialSlider2.Name = "materialSlider2";
+            materialSlider2.RangeMax = 200;
+            materialSlider2.ShowValue = false;
+            materialSlider2.Size = new Size(178, 40);
+            materialSlider2.TabIndex = 3;
+            materialSlider2.Text = "blue";
+            materialSlider2.Value = 100;
+            materialSlider2.onValueChanged += materialSlider_onValueChanged;
             // 
-            // channel3TrackBar
+            // materialLabel3
             // 
-            channel3TrackBar.Location = new Point(112, 0);
-            channel3TrackBar.Maximum = 200;
-            channel3TrackBar.Name = "channel3TrackBar";
-            channel3TrackBar.Orientation = Orientation.Vertical;
-            channel3TrackBar.Size = new Size(56, 200);
-            channel3TrackBar.TabIndex = 3;
-            channel3TrackBar.Value = 100;
-            channel3TrackBar.ValueChanged += channel3_ValueChanged;
+            materialLabel3.Depth = 0;
+            materialLabel3.Dock = DockStyle.Top;
+            materialLabel3.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
+            materialLabel3.Location = new Point(0, 118);
+            materialLabel3.MouseState = MaterialSkin.MouseState.HOVER;
+            materialLabel3.Name = "materialLabel3";
+            materialLabel3.Size = new Size(178, 19);
+            materialLabel3.TabIndex = 9;
+            materialLabel3.Text = "100";
+            materialLabel3.TextAlign = ContentAlignment.TopCenter;
             // 
-            // channel2TrackBar
+            // materialSlider3
             // 
-            channel2TrackBar.Location = new Point(56, 0);
-            channel2TrackBar.Maximum = 200;
-            channel2TrackBar.Name = "channel2TrackBar";
-            channel2TrackBar.Orientation = Orientation.Vertical;
-            channel2TrackBar.Size = new Size(56, 200);
-            channel2TrackBar.TabIndex = 2;
-            channel2TrackBar.Value = 100;
-            channel2TrackBar.ValueChanged += channel2_ValueChanged;
+            materialSlider3.Depth = 0;
+            materialSlider3.Dock = DockStyle.Top;
+            materialSlider3.ForeColor = Color.FromArgb(222, 0, 0, 0);
+            materialSlider3.Location = new Point(0, 137);
+            materialSlider3.MouseState = MaterialSkin.MouseState.HOVER;
+            materialSlider3.Name = "materialSlider3";
+            materialSlider3.RangeMax = 200;
+            materialSlider3.ShowValue = false;
+            materialSlider3.Size = new Size(178, 40);
+            materialSlider3.TabIndex = 2;
+            materialSlider3.Text = "green";
+            materialSlider3.Value = 100;
+            materialSlider3.onValueChanged += materialSlider_onValueChanged;
             // 
-            // channel1TrackBar
+            // materialLabel2
             // 
-            channel1TrackBar.Location = new Point(0, 0);
-            channel1TrackBar.Maximum = 200;
-            channel1TrackBar.Name = "channel1TrackBar";
-            channel1TrackBar.Orientation = Orientation.Vertical;
-            channel1TrackBar.Size = new Size(56, 200);
-            channel1TrackBar.TabIndex = 1;
-            channel1TrackBar.Value = 100;
-            channel1TrackBar.ValueChanged += channel1_ValueChanged;
+            materialLabel2.Depth = 0;
+            materialLabel2.Dock = DockStyle.Top;
+            materialLabel2.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
+            materialLabel2.Location = new Point(0, 59);
+            materialLabel2.MouseState = MaterialSkin.MouseState.HOVER;
+            materialLabel2.Name = "materialLabel2";
+            materialLabel2.Size = new Size(178, 19);
+            materialLabel2.TabIndex = 8;
+            materialLabel2.Text = "100";
+            materialLabel2.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // materialSlider1
+            // 
+            materialSlider1.Depth = 0;
+            materialSlider1.Dock = DockStyle.Top;
+            materialSlider1.ForeColor = Color.FromArgb(222, 0, 0, 0);
+            materialSlider1.Location = new Point(0, 19);
+            materialSlider1.MouseState = MaterialSkin.MouseState.HOVER;
+            materialSlider1.Name = "materialSlider1";
+            materialSlider1.RangeMax = 200;
+            materialSlider1.ShowValue = false;
+            materialSlider1.Size = new Size(178, 40);
+            materialSlider1.TabIndex = 7;
+            materialSlider1.Text = "red";
+            materialSlider1.Value = 100;
+            materialSlider1.ValueMax = 200;
+            materialSlider1.onValueChanged += materialSlider_onValueChanged;
+            // 
+            // materialLabel1
+            // 
+            materialLabel1.Depth = 0;
+            materialLabel1.Dock = DockStyle.Top;
+            materialLabel1.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
+            materialLabel1.Location = new Point(0, 0);
+            materialLabel1.MouseState = MaterialSkin.MouseState.HOVER;
+            materialLabel1.Name = "materialLabel1";
+            materialLabel1.Size = new Size(178, 19);
+            materialLabel1.TabIndex = 1;
+            materialLabel1.Text = "100";
+            materialLabel1.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // saveFileDialog1
+            // 
+            saveFileDialog1.Filter = resources.GetString("saveFileDialog1.Filter");
             // 
             // Form1
             // 
@@ -313,13 +370,9 @@ namespace MultiMedia
             menuStrip1.PerformLayout();
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);
-            splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)imageBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)channel3TrackBar).EndInit();
-            ((System.ComponentModel.ISupportInitialize)channel2TrackBar).EndInit();
-            ((System.ComponentModel.ISupportInitialize)channel1TrackBar).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -344,12 +397,11 @@ namespace MultiMedia
         private ToolStripMenuItem cMYKToolStripMenuItem;
         private SplitContainer splitContainer1;
         private Emgu.CV.UI.ImageBox imageBox1;
-        private TrackBar channel1TrackBar;
-        private TrackBar channel3TrackBar;
-        private TrackBar channel2TrackBar;
+        private MaterialSlider materialSlider1;
+        private MaterialSlider materialSlider2;
+        private MaterialSlider materialSlider3;
         private ToolStripMenuItem saveAsToolStripMenuItem;
         private SaveFileDialog saveFileDialog1;
-        private Button Reset;
         private string fileName;
         private ToolStripMenuItem saveToolStripMenuItem;
         private ToolStripMenuItem quantizationToolStripMenuItem;
@@ -362,22 +414,9 @@ namespace MultiMedia
         private ToolStripMenuItem toolStripMenuItem8;
         private ToolStripMenuItem toolStripMenuItem9;
         private ToolStripMenuItem rGBToolStripMenuItem;
-        // قيم افتراضية: القناة الأولى (مثل H) نجمع عليها 0، القناتين الثانية والثالثة نضرب بـ 1.0 (بدون تغيير)
-        private float ch1Val = 0.0f;
-        private float ch2Val = 0.0f;
-        private float ch3Val = 0.0f;
-
-        // مصفوفات السطوع والتباين الافتراضية لمنع الـ NullReferenceException
-        private ScalarArray brightnessScalarArray = new ScalarArray(0);
-        private ScalarArray contrastScalarArray = new ScalarArray(1.0);
-        private float channel1Offset = 0f;
-        private float channel1FactorForCMYK = 1.0f;
-        private float channel2Factor = 1.0f;
-        private float channel3Factor = 1.0f;
-        private float channel1Factor = 1.0f;
-        private float channel2Offset = 0f;
-        private float channel3Offset = 0f;
-        private double brightnessValue = 0;
-        private double contrastValue = 1.0;
+        private double divideWith = 1;
+        private MaterialLabel materialLabel1;
+        private MaterialLabel materialLabel3;
+        private MaterialLabel materialLabel2;
     }
 }

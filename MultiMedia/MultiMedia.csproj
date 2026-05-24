@@ -12,8 +12,16 @@
     <PackageReference Include="Emgu.CV" Version="4.12.0.5764" />
     <PackageReference Include="Emgu.CV.runtime.windows" Version="4.12.0.5764" />
     <PackageReference Include="Emgu.CV.UI" Version="4.12.0.5764" />
+    <PackageReference Include="Emgu.UI.WinForms" Version="4.5.5" />
+    <PackageReference Include="FluentSharp.WinForms" Version="5.5.172" />
+    <PackageReference Include="FluentSharp.WinFormsUI" Version="5.5.172" />
+    <PackageReference Include="Guna.UI2.WinForms" Version="2.0.4.7" />
+    <PackageReference Include="HZH_Controls" Version="1.0.14" />
+    <PackageReference Include="Lb.CustomControls" Version="1.0.0" />
+    <PackageReference Include="MaterialSkin.2" Version="2.3.1" />
     <PackageReference Include="MathNet.Numerics" Version="5.0.0" />
     <PackageReference Include="NAudio" Version="2.3.0" />
+    <PackageReference Include="WinForms.Fluent" Version="1.0.0" />
   </ItemGroup>
 
 </Project>
