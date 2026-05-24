@@ -66,9 +66,6 @@ namespace MultiMedia
             splitContainer1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)imageBox1).BeginInit();
             SuspendLayout();
-            // 
-            // menuStrip1
-            // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
             menuStrip1.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem, colorToolStripMenuItem, quantizationToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
@@ -76,162 +73,90 @@ namespace MultiMedia
             menuStrip1.Size = new Size(982, 28);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
-            // 
-            // fileToolStripMenuItem
-            // 
             fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { openToolStripMenuItem, saveToolStripMenuItem, saveAsToolStripMenuItem });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(46, 24);
             fileToolStripMenuItem.Text = "File";
-            // 
-            // openToolStripMenuItem
-            // 
             openToolStripMenuItem.ForeColor = Color.Black;
             openToolStripMenuItem.Name = "openToolStripMenuItem";
             openToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.O;
             openToolStripMenuItem.Size = new Size(231, 26);
             openToolStripMenuItem.Text = "Open";
             openToolStripMenuItem.Click += openToolStripMenuItem_Click;
-            // 
-            // saveToolStripMenuItem
-            // 
             saveToolStripMenuItem.Name = "saveToolStripMenuItem";
             saveToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.S;
             saveToolStripMenuItem.Size = new Size(231, 26);
             saveToolStripMenuItem.Text = "Save";
             saveToolStripMenuItem.Click += saveToolStripMenuItem_Click;
-            // 
-            // saveAsToolStripMenuItem
-            // 
             saveAsToolStripMenuItem.Name = "saveAsToolStripMenuItem";
             saveAsToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.Shift | Keys.S;
             saveAsToolStripMenuItem.Size = new Size(231, 26);
             saveAsToolStripMenuItem.Text = "Save as";
             saveAsToolStripMenuItem.Click += saveAsToolStripMenuItem_Click;
-            // 
-            // colorToolStripMenuItem
-            // 
             colorToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { yCbCrToolStripMenuItem, lABToolStripMenuItem, yUVToolStripMenuItem, hSVToolStripMenuItem, cMYKToolStripMenuItem, rGBToolStripMenuItem });
             colorToolStripMenuItem.Name = "colorToolStripMenuItem";
             colorToolStripMenuItem.Size = new Size(59, 24);
             colorToolStripMenuItem.Text = "Color";
             colorToolStripMenuItem.DropDownItemClicked += colorToolStripMenuItem_DropDownItemClicked;
-            // 
-            // yCbCrToolStripMenuItem
-            // 
             yCbCrToolStripMenuItem.Name = "yCbCrToolStripMenuItem";
             yCbCrToolStripMenuItem.Size = new Size(131, 26);
             yCbCrToolStripMenuItem.Text = "YCbCr";
-            // 
-            // lABToolStripMenuItem
-            // 
             lABToolStripMenuItem.Name = "lABToolStripMenuItem";
             lABToolStripMenuItem.Size = new Size(131, 26);
             lABToolStripMenuItem.Text = "LAB";
-            // 
-            // yUVToolStripMenuItem
-            // 
             yUVToolStripMenuItem.Name = "yUVToolStripMenuItem";
             yUVToolStripMenuItem.Size = new Size(131, 26);
             yUVToolStripMenuItem.Text = "YUV";
-            // 
-            // hSVToolStripMenuItem
-            // 
             hSVToolStripMenuItem.Name = "hSVToolStripMenuItem";
             hSVToolStripMenuItem.Size = new Size(131, 26);
             hSVToolStripMenuItem.Text = "HSV";
-            // 
-            // cMYKToolStripMenuItem
-            // 
             cMYKToolStripMenuItem.Name = "cMYKToolStripMenuItem";
             cMYKToolStripMenuItem.Size = new Size(131, 26);
             cMYKToolStripMenuItem.Text = "CMYK";
-            // 
-            // rGBToolStripMenuItem
-            // 
             rGBToolStripMenuItem.Checked = true;
             rGBToolStripMenuItem.CheckState = CheckState.Checked;
             rGBToolStripMenuItem.Name = "rGBToolStripMenuItem";
             rGBToolStripMenuItem.Size = new Size(131, 26);
             rGBToolStripMenuItem.Text = "RGB";
-            // 
-            // quantizationToolStripMenuItem
-            // 
             quantizationToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItem2, toolStripMenuItem3, toolStripMenuItem4, toolStripMenuItem5, toolStripMenuItem6, toolStripMenuItem7, toolStripMenuItem8, toolStripMenuItem9 });
             quantizationToolStripMenuItem.Name = "quantizationToolStripMenuItem";
             quantizationToolStripMenuItem.Size = new Size(108, 24);
             quantizationToolStripMenuItem.Text = "Quantization";
             quantizationToolStripMenuItem.DropDownItemClicked += quantizationToolStripMenuItem_DropDownItemClicked;
-            // 
-            // toolStripMenuItem2
-            // 
             toolStripMenuItem2.Name = "toolStripMenuItem2";
             toolStripMenuItem2.Size = new Size(116, 26);
             toolStripMenuItem2.Text = "2";
-            // 
-            // toolStripMenuItem3
-            // 
             toolStripMenuItem3.Name = "toolStripMenuItem3";
             toolStripMenuItem3.Size = new Size(116, 26);
             toolStripMenuItem3.Text = "4";
-            // 
-            // toolStripMenuItem4
-            // 
             toolStripMenuItem4.Name = "toolStripMenuItem4";
             toolStripMenuItem4.Size = new Size(116, 26);
             toolStripMenuItem4.Text = "8";
-            // 
-            // toolStripMenuItem5
-            // 
             toolStripMenuItem5.Name = "toolStripMenuItem5";
             toolStripMenuItem5.Size = new Size(116, 26);
             toolStripMenuItem5.Text = "16";
-            // 
-            // toolStripMenuItem6
-            // 
             toolStripMenuItem6.Name = "toolStripMenuItem6";
             toolStripMenuItem6.Size = new Size(116, 26);
             toolStripMenuItem6.Text = "32";
-            // 
-            // toolStripMenuItem7
-            // 
             toolStripMenuItem7.Name = "toolStripMenuItem7";
             toolStripMenuItem7.Size = new Size(116, 26);
             toolStripMenuItem7.Text = "64";
-            // 
-            // toolStripMenuItem8
-            // 
             toolStripMenuItem8.Name = "toolStripMenuItem8";
             toolStripMenuItem8.Size = new Size(116, 26);
             toolStripMenuItem8.Text = "128";
-            // 
-            // toolStripMenuItem9
-            // 
             toolStripMenuItem9.Checked = true;
             toolStripMenuItem9.CheckState = CheckState.Checked;
             toolStripMenuItem9.Name = "toolStripMenuItem9";
             toolStripMenuItem9.Size = new Size(116, 26);
             toolStripMenuItem9.Text = "256";
-            // 
-            // openFileDialog1
-            // 
             openFileDialog1.FileName = "openFileDialog1";
             openFileDialog1.Filter = resources.GetString("openFileDialog1.Filter");
             openFileDialog1.FilterIndex = 11;
-            // 
-            // splitContainer1
-            // 
             splitContainer1.Dock = DockStyle.Fill;
             splitContainer1.Location = new Point(0, 28);
             splitContainer1.Name = "splitContainer1";
-            // 
-            // splitContainer1.Panel1
-            // 
             splitContainer1.Panel1.Controls.Add(imageBox1);
             splitContainer1.Panel1MinSize = 40;
-            // 
-            // splitContainer1.Panel2
-            // 
             splitContainer1.Panel2.Controls.Add(graph_3D);
             splitContainer1.Panel2.Controls.Add(details_button);
             splitContainer1.Panel2.Controls.Add(Reset);
@@ -245,9 +170,6 @@ namespace MultiMedia
             splitContainer1.Size = new Size(982, 925);
             splitContainer1.SplitterDistance = 800;
             splitContainer1.TabIndex = 3;
-            // 
-            // imageBox1
-            // 
             imageBox1.AllowDrop = true;
             imageBox1.Dock = DockStyle.Fill;
             imageBox1.FunctionalMode = Emgu.CV.UI.ImageBox.FunctionalModeOption.Minimum;
@@ -259,9 +181,6 @@ namespace MultiMedia
             imageBox1.TabStop = false;
             imageBox1.DragDrop += imageBox1_DragDrop;
             imageBox1.DragEnter += imageBox1_DragEnter;
-            // 
-            // materialSlider2
-            // 
             materialSlider2.Depth = 0;
             materialSlider2.Dock = DockStyle.Top;
             materialSlider2.ForeColor = Color.FromArgb(222, 0, 0, 0);
@@ -275,9 +194,6 @@ namespace MultiMedia
             materialSlider2.Text = "blue";
             materialSlider2.Value = 100;
             materialSlider2.onValueChanged += materialSlider_onValueChanged;
-            // 
-            // materialLabel3
-            // 
             materialLabel3.Depth = 0;
             materialLabel3.Dock = DockStyle.Top;
             materialLabel3.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
@@ -288,9 +204,6 @@ namespace MultiMedia
             materialLabel3.TabIndex = 9;
             materialLabel3.Text = "100";
             materialLabel3.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // materialSlider3
-            // 
             materialSlider3.Depth = 0;
             materialSlider3.Dock = DockStyle.Top;
             materialSlider3.ForeColor = Color.FromArgb(222, 0, 0, 0);
@@ -304,9 +217,6 @@ namespace MultiMedia
             materialSlider3.Text = "green";
             materialSlider3.Value = 100;
             materialSlider3.onValueChanged += materialSlider_onValueChanged;
-            // 
-            // materialLabel2
-            // 
             materialLabel2.Depth = 0;
             materialLabel2.Dock = DockStyle.Top;
             materialLabel2.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
@@ -317,9 +227,6 @@ namespace MultiMedia
             materialLabel2.TabIndex = 8;
             materialLabel2.Text = "100";
             materialLabel2.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // materialSlider1
-            // 
             materialSlider1.Depth = 0;
             materialSlider1.Dock = DockStyle.Top;
             materialSlider1.ForeColor = Color.FromArgb(222, 0, 0, 0);
@@ -334,9 +241,6 @@ namespace MultiMedia
             materialSlider1.Value = 100;
             materialSlider1.ValueMax = 200;
             materialSlider1.onValueChanged += materialSlider_onValueChanged;
-            // 
-            // materialLabel1
-            // 
             materialLabel1.Depth = 0;
             materialLabel1.Dock = DockStyle.Top;
             materialLabel1.Font = new Font("Roboto", 14F, FontStyle.Regular, GraphicsUnit.Pixel);
@@ -347,9 +251,6 @@ namespace MultiMedia
             materialLabel1.TabIndex = 1;
             materialLabel1.Text = "100";
             materialLabel1.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // Reset
-            // 
             Reset.AutoSize = true;
             Reset.Location = new Point(8, 210);
             Reset.Name = "Reset";
@@ -358,9 +259,6 @@ namespace MultiMedia
             Reset.Text = "Reset";
             Reset.UseVisualStyleBackColor = true;
             Reset.Click += Reset_Click;
-            // 
-            // details_button
-            // 
             details_button.AutoSize = true;
             details_button.Location = new Point(89, 210);
             details_button.Name = "details_button";
@@ -369,9 +267,6 @@ namespace MultiMedia
             details_button.Text = "Details";
             details_button.UseVisualStyleBackColor = true;
             details_button.Click += Details_Click;
-            // 
-            // graph_3D
-            // 
             graph_3D.AutoSize = true;
             graph_3D.Location = new Point(8, 250);
             graph_3D.Name = "graph_3D";
@@ -380,13 +275,7 @@ namespace MultiMedia
             graph_3D.Text = "3D Graph";
             graph_3D.UseVisualStyleBackColor = true;
             graph_3D.Click += graph_3D_Click;
-            // 
-            // saveFileDialog1
-            // 
             saveFileDialog1.Filter = resources.GetString("saveFileDialog1.Filter");
-            // 
-            // Form1
-            // 
             ClientSize = new Size(982, 953);
             Controls.Add(splitContainer1);
             Controls.Add(menuStrip1);
@@ -444,6 +333,7 @@ namespace MultiMedia
         private ToolStripMenuItem toolStripMenuItem9;
         private ToolStripMenuItem rGBToolStripMenuItem;
         private double divideWith = 1;
+        private int selectedColorCount = 256;
         private MaterialLabel materialLabel1;
         private MaterialLabel materialLabel3;
         private MaterialLabel materialLabel2;
