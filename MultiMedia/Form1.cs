@@ -229,6 +229,43 @@ namespace MultiMedia
             }
             imageBox1.Image = originalImage;
         }
+
+        private void Details_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(fileName) || originalImage == null)
+            {
+                MessageBox.Show(
+                    "No image selected!",
+                    "Warning",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
+            FileInfo file = new FileInfo(fileName);
+
+            MessageBox.Show(
+                $"Name: {file.Name}\n" +
+                $"Extension: {file.Extension}\n" +
+                $"Size: {file.Length / 1024.0:F2} KB\n" +
+                $"Resolution: {originalImage.Width} x {originalImage.Height}\n" +
+                $"Created: {file.CreationTime}\n" +
+                $"Modified: {file.LastWriteTime}",
+                "Image Details",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            );
+        }
+
+        private void graph_3D_Click(object sender, EventArgs e)
+        {
+            using (ColorInfoDialog dialog = new ColorInfoDialog())
+            {
+                dialog.ShowDialog(this);
+            }
+        }
+
         private byte clamp(int a)
         {
             return (byte)Math.Min(255, Math.Max(0, a));
